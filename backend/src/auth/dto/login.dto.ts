@@ -1,0 +1,10 @@
+import { IsEmail, IsString, MinLength } from 'class-validator';
+
+export class LoginDto {
+  @IsEmail()
+  Email!: string;
+
+  @IsString()
+  @MinLength(8)
+  Password!: string;
+}

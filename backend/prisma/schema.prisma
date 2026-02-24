@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  author
+  reader
+}
+
+enum ArticleStatus {
+  Draft
+  Published
+}
+
+model User {
+  Id       String   @id @default(uuid())
+  Name     String
+  Email    String   @unique
+  Password String
+  Role     UserRole
+  CreatedAt DateTime @default(now())
+
+  Articles         Article[]
+  ReaderReadLogs   ReadLog[] @relation("ReaderReadLogs")
+}
+
+model Article {
+  Id        String        @id @default(uuid())
+  Title     String
+  Content   String
+  Category  String
+  Status    ArticleStatus @default(Draft)
+  AuthorId  String
+  CreatedAt DateTime      @default(now())
+  DeletedAt DateTime?
+
+  Author         User             @relation(fields: [AuthorId], references: [Id])
+  ReadLogs       ReadLog[]
+  DailyAnalytics DailyAnalytics[]
+
+  @@index([Status, DeletedAt, Category])
+  @@index([AuthorId, DeletedAt])
+}
+
+model ReadLog {
+  Id        String   @id @default(uuid())
+  ArticleId String
+  ReaderId  String?
+  ReadAt    DateTime @default(now())
+
+  Article Article @relation(fields: [ArticleId], references: [Id])
+  Reader  User?   @relation("ReaderReadLogs", fields: [ReaderId], references: [Id])
+
+  @@index([ArticleId, ReadAt])
+}
+
+model DailyAnalytics {
+  Id        String   @id @default(uuid())
+  ArticleId String
+  ViewCount Int
+  Date      DateTime
+
+  Article Article @relation(fields: [ArticleId], references: [Id])
+
+  @@unique([ArticleId, Date])
+  @@index([ArticleId, Date])
+}
