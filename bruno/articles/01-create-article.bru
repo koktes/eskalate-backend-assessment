@@ -1,0 +1,29 @@
+meta {
+  name: Create Article (Author)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/articles
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "Title": "Eskalate Platform Update",
+    "Content": "This is a sample article content written only for API testing and it is intentionally longer than fifty characters.",
+    "Category": "Tech",
+    "Status": "Published"
+  }
+}

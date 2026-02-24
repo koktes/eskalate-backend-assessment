@@ -1,0 +1,15 @@
+meta {
+  name: List Public Articles
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/articles?page=1&size=10&category=Tech&q=Eskalate
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}

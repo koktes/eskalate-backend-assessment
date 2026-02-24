@@ -17,7 +17,16 @@ headers {
 
 body:json {
   {
-    "Email": "author1@example.com",
+    "Email": "kokebtesfay100@gmail.com",
     "Password": "Strong@123"
+  }
+}
+
+script:post-response {
+  const response = res.getBody();
+  const token = response?.Object?.AccessToken;
+
+  if (token) {
+    bru.setEnvVar('accessToken', token);
   }
 }

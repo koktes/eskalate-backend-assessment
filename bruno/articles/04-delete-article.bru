@@ -1,0 +1,19 @@
+meta {
+  name: Delete Article (Soft Delete)
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/articles/{{articleId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+headers {
+  Accept: application/json
+}

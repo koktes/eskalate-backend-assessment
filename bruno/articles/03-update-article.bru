@@ -1,0 +1,29 @@
+meta {
+  name: Update Article (Author)
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/articles/{{articleId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "Title": "Updated Eskalate Platform Update",
+    "Content": "Updated content for the article that still satisfies the minimum length requirement for challenge validation.",
+    "Category": "Tech",
+    "Status": "Published"
+  }
+}
