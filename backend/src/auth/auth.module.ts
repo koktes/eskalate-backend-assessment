@@ -13,12 +13,19 @@ import { JwtStrategy } from './jwt.strategy';
 		PassportModule,
 		JwtModule.registerAsync({
 			inject: [ConfigService],
-			useFactory: (configService: ConfigService) => ({
-				secret: configService.get<string>('JWT_SECRET', 'secret_key'),
-				signOptions: {
-					expiresIn: configService.get<string>('JWT_EXPIRES_IN', '24h') as any,
-				},
-			}),
+			useFactory: (configService: ConfigService) => {
+				const jwtSecret = configService.get<string>('JWT_SECRET');
+				if (!jwtSecret) {
+					throw new Error('JWT_SECRET is required');
+				}
+
+				return {
+					secret: jwtSecret,
+					signOptions: {
+						expiresIn: configService.get<string>('JWT_EXPIRES_IN', '24h') as any,
+					},
+				};
+			},
 		}),
 	],
 	controllers: [AuthController],
