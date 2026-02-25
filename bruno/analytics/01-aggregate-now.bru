@@ -1,0 +1,19 @@
+meta {
+  name: Trigger Aggregation Job
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/analytics/aggregate
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+headers {
+  Accept: application/json
+}

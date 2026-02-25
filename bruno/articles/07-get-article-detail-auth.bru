@@ -1,0 +1,19 @@
+meta {
+  name: Get Article Detail (Auth)
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/articles/{{articleId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+headers {
+  Accept: application/json
+}
