@@ -9,6 +9,7 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { ArticlesModule } from './articles/articles.module';
 import { AnalyticsModule } from './analytics/analytics.module';
+import { DashboardModule } from './dashboard/dashboard.module';
 import { ReadsModule } from './reads/reads.module';
 
 @Module({
@@ -25,6 +26,7 @@ import { ReadsModule } from './reads/reads.module';
     ArticlesModule,
     ReadsModule,
     AnalyticsModule,
+    DashboardModule,
   ],
   controllers: [AppController],
   providers: [AppService],
